@@ -1,0 +1,16 @@
+# This example test is the client's only import of prometheus/common/config,
+# which Azure Linux prunes because it has no packaged consumers and introduces
+# the go-conntrack dependency cycle.
+
+[metadata]
+category = "azl-pruning"
+upstream-status = "inapplicable"
+
+[[overlays]]
+description = "Drop the API example test for the pruned Prometheus config package"
+type = "spec-append-lines"
+section = "%prep"
+lines = [
+    "test -f api/prometheus/v1/example_test.go",
+    "rm -f api/prometheus/v1/example_test.go",
+]

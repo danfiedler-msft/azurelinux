@@ -1,0 +1,18 @@
+# prometheus/common/config imports go-conntrack, and the nested sigv4 module
+# imports config. No Azure Linux package requires either import path, while the
+# rest of common is needed to build prometheus/client, which go-conntrack itself
+# imports. Drop the unused trees before dependency generation.
+
+[metadata]
+category = "azl-pruning"
+upstream-status = "inapplicable"
+
+[[overlays]]
+description = "Drop unused Prometheus configuration modules and their dependency tree"
+type = "spec-search-replace"
+section = "%prep"
+regex = '^%goprep -A$'
+replacement = '''%goprep -A
+
+# These packages pull in go-conntrack but have no Azure Linux consumers.
+rm -rf config sigv4'''
